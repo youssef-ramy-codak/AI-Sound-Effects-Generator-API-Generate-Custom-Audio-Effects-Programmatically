@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFX FORGE — Total AI Audio Synth</title>
+    <!-- Fonts: Bebas Neue & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-nav">
+    <div class="badge-inner" data-i18n="badge">Develop by Youssef Ramy</div>
+    <div class="nav-controls">
+        <div class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
+            <span class="lang-label en">EN</span>
+            <span class="lang-label ar">AR</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme">
+            <span id="themeIcon">🌓</span>
+        </button>
+    </div>
+</div>
+
+<header>
+    <div class="logo">SFX <span>FORGE</span></div>
+    <div class="tagline" data-i18n="tagline">Neural Sound Synthesis Engine // Ultra Fidelity</div>
+</header>
+
+<main>
+    <section class="prompt-section">
+        <div class="section-label" data-i18n="label_prompt">Acoustic Signal Description</div>
+        <textarea id="promptInput" data-i18n="placeholder_prompt" placeholder="Awaiting description..." maxlength="500"></textarea>
+        
+        <div class="section-label" style="margin-top: 35px; font-size: 9px; opacity: 0.6" data-i18n="label_presets">Audio Presets</div>
+        <div class="suggestions" id="presetsGrid">
+            <!-- Populated dynamically by app.js -->
+        </div>
+    </section>
+
+    <div class="controls-grid">
+        <div class="control-block">
+            <label data-i18n="label_duration">Temporal Scale (s)</label>
+            <div class="toggle-row" style="display:flex; align-items:center; gap:12px; margin-bottom: 25px;">
+                <div class="toggle" id="autoDurToggle" onclick="toggleAutoDur()"></div>
+                <span style="font-size: 10px; text-transform:uppercase; letter-spacing: 1px; color: var(--accent); cursor:pointer; font-weight:800" onclick="toggleAutoDur()" data-i18n="label_auto">Auto-Duration</span>
+            </div>
+            <div class="slider-wrap" id="durSliderWrap">
+                <input type="range" id="durationSlider" min="0.5" max="22" step="0.5" value="3" oninput="updateSliderVal('durationSlider','durVal')"/>
+                <span class="slider-val" id="durVal">3.0s</span>
+            </div>
+        </div>
+        <div class="control-block">
+            <label data-i18n="label_influence">Prompt Influence Magnitude</label>
+            <div class="slider-wrap">
+                <input type="range" id="influenceSlider" min="0" max="1" step="0.05" value="0.30" oninput="updateSliderVal('influenceSlider','infVal','')"/>
+                <span class="slider-val" id="infVal">0.30</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="statusMsg" class="status-msg" style="display:none"></div>
+
+    <button class="gen-btn" id="genBtn" onclick="generate()">
+        <div class="btn-inner" style="display:flex; align-items:center; justify-content:center; gap:20px;">
+            <div class="spinner" id="spinner"></div>
+            <span id="btnText" data-i18n="btn_generate">GENERATE SFX</span>
+        </div>
+    </button>
+
+    <div id="results">
+        <div class="empty-state" id="emptyState" style="text-align:center; padding: 100px; opacity:0.1">
+            <span style="font-size: 100px; display:block">💿</span>
+            <p style="text-transform:uppercase; letter-spacing: 6px; font-weight:900; margin-top: 25px;" data-i18n="empty_state">Signal Buffer Empty</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div style="text-align: center; padding: 60px; color: var(--text-dim); font-size: 11px; letter-spacing: 4px; font-weight:800; text-transform:uppercase" data-i18n="footer">
+        SFX FORGE // V7.1.0 // TOTAL SYNTH LAB
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
